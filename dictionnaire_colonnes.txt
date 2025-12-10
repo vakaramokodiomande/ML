@@ -1,0 +1,495 @@
+================================================================================
+        DICTIONNAIRE DES COLONNES - PROJET TRAFIC ROUTIER ABIDJAN
+================================================================================
+
+Ce document explique la signification de toutes les colonnes utilisees dans
+les fichiers de donnees du projet d'optimisation des bus a Abidjan.
+
+================================================================================
+FICHIER 1 : trafic_abidjan.csv / trafic_abidjan.xlsx
+================================================================================
+
+Description : Donnees sur les conditions de trafic routier a Abidjan
+Nombre de colonnes : 20
+Usage : Predire la congestion et optimiser les itineraires
+
+--- COLONNES TEMPORELLES ---
+
+date
+  Signification : Date de l'observation
+  Format : AAAA-MM-JJ (ex: 2024-01-15)
+  Type : Date
+  Exemple : 2024-01-15
+
+heure
+  Signification : Heure de l'observation
+  Format : HH:MM (24 heures)
+  Type : Heure
+  Exemple : 07:30, 17:30
+
+jour_semaine
+  Signification : Jour de la semaine
+  Valeurs possibles : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche
+  Type : Texte
+  Exemple : lundi
+
+saison
+  Signification : Saison climatique a Abidjan
+  Valeurs possibles :
+    - seche (novembre a mars)
+    - pluie (avril a octobre)
+  Type : Texte
+  Exemple : seche
+
+jour_ferie
+  Signification : Indique si c'est un jour ferie
+  Valeurs : 0 = jour normal, 1 = jour ferie
+  Type : Entier (0 ou 1)
+  Exemple : 0
+
+--- COLONNES GEOGRAPHIQUES ---
+
+itineraire
+  Signification : Nom de l'itineraire routier
+  Format : Commune_depart-Commune_arrivee
+  Type : Texte
+  Exemple : Abobo-Adjame, Yopougon-Plateau
+
+gps_depart
+  Signification : Coordonnees GPS du point de depart
+  Format : latitude;longitude (systeme decimal)
+  Type : Texte
+  Exemple : 5.4090;-4.0305
+
+gps_arrivee
+  Signification : Coordonnees GPS du point d'arrivee
+  Format : latitude;longitude (systeme decimal)
+  Type : Texte
+  Exemple : 5.3547;-4.0238
+
+longueur_km
+  Signification : Longueur totale de l'itineraire
+  Unite : kilometres (km)
+  Type : Decimal
+  Exemple : 12.5
+
+--- COLONNES INFRASTRUCTURE ---
+
+nb_voies
+  Signification : Nombre de voies de circulation
+  Type : Entier
+  Exemple : 2, 3
+
+nb_carrefours
+  Signification : Nombre de carrefours/intersections sur l'itineraire
+  Type : Entier
+  Exemple : 8, 12
+
+--- COLONNES METRIQUES DE TRAFIC ---
+
+vitesse_moyenne_kmh
+  Signification : Vitesse moyenne des vehicules
+  Unite : kilometres par heure (km/h)
+  Type : Decimal
+  Exemple : 18.5, 35.8
+
+vehicules_par_minute
+  Signification : Nombre de vehicules passant par minute
+  Unite : vehicules/minute
+  Type : Entier
+  Exemple : 45, 52
+
+taux_congestion_pct
+  Signification : Taux de congestion du trafic
+  Unite : pourcentage (%)
+  Valeurs : 0 a 100
+    - 0-30% : fluide
+    - 30-60% : dense
+    - 60-80% : congestione
+    - 80-100% : sature
+  Type : Entier
+  Exemple : 75, 85
+
+temps_parcours_minutes
+  Signification : Temps necessaire pour parcourir l'itineraire
+  Unite : minutes
+  Type : Entier
+  Exemple : 40, 60
+
+temps_arret_carrefours_sec
+  Signification : Temps total d'arret aux carrefours/feux rouges
+  Unite : secondes
+  Type : Entier
+  Exemple : 180, 245
+
+--- COLONNES PERTURBATIONS ---
+
+accident
+  Signification : Presence d'un accident sur l'itineraire
+  Valeurs : 0 = pas d'accident, 1 = accident
+  Type : Entier (0 ou 1)
+  Exemple : 0
+
+travaux
+  Signification : Presence de travaux routiers
+  Valeurs : 0 = pas de travaux, 1 = travaux en cours
+  Type : Entier (0 ou 1)
+  Exemple : 0
+
+pluie_mm
+  Signification : Quantite de pluie tombee
+  Unite : millimetres (mm)
+  Type : Decimal
+  Exemple : 0, 15, 25
+
+visibilite_m
+  Signification : Distance de visibilite
+  Unite : metres (m)
+  Type : Entier
+  Exemple : 1000 (bonne visibilite), 300 (pluie forte)
+
+
+================================================================================
+FICHIER 2 : demande_passager.csv / demande_passager.xlsx
+================================================================================
+
+Description : Donnees sur la demande de transport de passagers aux arrets
+Nombre de colonnes : 19
+Usage : Predire l'affluence aux arrets et optimiser la frequence des bus
+
+--- COLONNES TEMPORELLES ---
+
+date
+  Signification : Date de l'observation
+  Format : AAAA-MM-JJ
+  Type : Date
+  Exemple : 2024-01-15
+
+heure
+  Signification : Heure de l'observation
+  Format : HH:MM (24 heures)
+  Type : Heure
+  Exemple : 07:00
+
+jour_semaine
+  Signification : Jour de la semaine
+  Valeurs possibles : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche
+  Type : Texte
+  Exemple : lundi
+
+jour_ferie
+  Signification : Indique si c'est un jour ferie
+  Valeurs : 0 = jour normal, 1 = jour ferie
+  Type : Entier (0 ou 1)
+  Exemple : 0
+
+periode_scolaire
+  Signification : Indique si c'est une periode scolaire
+  Valeurs : 0 = vacances, 1 = periode scolaire
+  Type : Entier (0 ou 1)
+  Exemple : 1
+
+--- COLONNES LOCALISATION ---
+
+arret
+  Signification : Nom de l'arret de bus
+  Format : Commune-Lieu
+  Type : Texte
+  Exemple : Abobo-Gare, Adjame-Marche, Plateau-Clozel
+
+commune
+  Signification : Commune d'Abidjan ou se situe l'arret
+  Valeurs : Abobo, Adjame, Plateau, Yopougon, Cocody, Marcory,
+            Koumassi, Treichville, Port-Bouet, Attecoube
+  Type : Texte
+  Exemple : Abobo
+
+population_zone
+  Signification : Population totale de la zone/commune
+  Unite : nombre d'habitants
+  Type : Entier
+  Exemple : 850000
+
+densite_population
+  Signification : Densite de population dans la zone
+  Unite : habitants par km2
+  Type : Entier
+  Exemple : 12500
+
+--- COLONNES POINTS D'INTERET (POI) ---
+
+nb_ecoles
+  Signification : Nombre d'ecoles dans un rayon de 2 km
+  Type : Entier
+  Exemple : 45
+
+nb_entreprises
+  Signification : Nombre d'entreprises/bureaux dans un rayon de 2 km
+  Type : Entier
+  Exemple : 180
+
+nb_centres_commerciaux
+  Signification : Nombre de centres commerciaux/marches dans un rayon de 2 km
+  Type : Entier
+  Exemple : 8
+
+--- COLONNES DEMANDE DE TRANSPORT ---
+
+passagers_montes_heure
+  Signification : Nombre de passagers montes dans le bus a cet arret par heure
+  Unite : passagers/heure
+  Type : Entier
+  Exemple : 145, 205
+
+passagers_descendus_heure
+  Signification : Nombre de passagers descendus du bus a cet arret par heure
+  Unite : passagers/heure
+  Type : Entier
+  Exemple : 32, 75
+
+frequentation_arret_journalier
+  Signification : Nombre total de passagers frequentant l'arret sur toute la journee
+  Unite : passagers/jour
+  Type : Entier
+  Exemple : 1850, 2250
+
+--- COLONNES FLUX DE DEPLACEMENT ---
+
+flux_od
+  Signification : Flux Origine-Destination principal
+  Format : Origine-Destination (nom des communes)
+  Type : Texte
+  Exemple : Abobo-Plateau, Yopougon-Adjame
+  Note : Indique le trajet le plus frequent des passagers a cet arret
+
+temps_attente_min
+  Signification : Temps d'attente moyen des passagers a l'arret
+  Unite : minutes
+  Type : Entier
+  Exemple : 5, 8, 12
+
+--- COLONNES ECONOMIQUES ---
+
+revenue_moyen_zone_fcfa
+  Signification : Revenu moyen des habitants de la zone
+  Unite : Francs CFA (FCFA) par mois
+  Type : Entier
+  Exemple : 285000, 950000
+
+prix_ticket_fcfa
+  Signification : Prix du ticket de bus
+  Unite : Francs CFA (FCFA)
+  Type : Entier
+  Exemple : 200, 250
+
+
+================================================================================
+FICHIER 3 : optimisation_bus.csv / optimisation_bus.xlsx
+================================================================================
+
+Description : Caracteristiques des itineraires et nombre de bus necessaires
+Nombre de colonnes : 19
+Usage : Predire le nombre optimal de bus a deployer sur chaque itineraire
+
+--- COLONNE ITINERAIRE ---
+
+itineraire
+  Signification : Nom de l'itineraire de bus
+  Format : Commune_depart-Commune_arrivee
+  Type : Texte
+  Exemple : Abobo-Adjame, Yopougon-Plateau
+
+--- COLONNES TEMPS DE CYCLE ---
+
+temps_aller_min
+  Signification : Temps pour aller du point A au point B
+  Unite : minutes
+  Type : Entier
+  Exemple : 40, 52
+
+temps_retour_min
+  Signification : Temps pour retourner du point B au point A
+  Unite : minutes
+  Type : Entier
+  Exemple : 45, 58
+
+temps_cycle_min
+  Signification : Temps total pour un cycle complet (aller-retour)
+  Unite : minutes
+  Type : Entier
+  Calcul : temps_aller_min + temps_retour_min
+  Exemple : 85, 110
+
+--- COLONNES PERFORMANCE OPERATIONNELLE ---
+
+vitesse_operationnelle_kmh
+  Signification : Vitesse moyenne operationnelle des bus (incluant arrets)
+  Unite : kilometres par heure (km/h)
+  Type : Decimal
+  Exemple : 18.5, 22.5
+  Note : Plus basse que la vitesse max car inclut les arrets
+
+temps_chargement_dechargement_min
+  Signification : Temps moyen pour charger/decharger les passagers par arret
+  Unite : minutes par arret
+  Type : Entier
+  Exemple : 3, 4
+
+--- COLONNES DEMANDE PASSAGERS ---
+
+passagers_par_heure
+  Signification : Nombre total de passagers transportes par heure sur l'itineraire
+  Unite : passagers/heure
+  Type : Entier
+  Exemple : 320, 425
+
+passagers_par_arret
+  Signification : Nombre moyen de passagers montant a chaque arret
+  Unite : passagers/arret
+  Type : Entier
+  Exemple : 28, 35
+
+charge_max_pct
+  Signification : Taux de charge maximum du bus sur l'itineraire
+  Unite : pourcentage (%)
+  Type : Entier
+  Exemple : 85 (bus rempli a 85% au moment le plus charge)
+
+--- COLONNES CARACTERISTIQUES BUS ---
+
+capacite_bus
+  Signification : Nombre maximum de places dans un bus
+  Unite : places
+  Type : Entier
+  Exemple : 70
+  Note : Standard pour tous les itineraires
+
+--- COLONNES FREQUENCE ET RESSOURCES ---
+
+frequence_souhaitee_min
+  Signification : Intervalle souhaite entre deux bus
+  Unite : minutes
+  Type : Entier
+  Exemple : 10, 12, 15
+  Note : Plus petit = service plus frequent
+
+nb_bus_disponibles
+  Signification : Nombre de bus actuellement disponibles pour cet itineraire
+  Type : Entier
+  Exemple : 0 (nouveau service)
+  Note : 0 pour une nouvelle entreprise
+
+--- COLONNES HORAIRES DE SERVICE ---
+
+heures_service_debut
+  Signification : Heure de debut du service
+  Format : HH:MM
+  Type : Heure
+  Exemple : 05:30, 06:00
+
+heures_service_fin
+  Signification : Heure de fin du service
+  Format : HH:MM
+  Type : Heure
+  Exemple : 22:00
+
+--- COLONNES CONTRAINTES OPERATIONNELLES ---
+
+temps_pause_chauffeur_min
+  Signification : Temps de pause obligatoire pour le chauffeur
+  Unite : minutes par service
+  Type : Entier
+  Exemple : 60
+
+--- COLONNES COUTS ---
+
+consommation_l_100km
+  Signification : Consommation de carburant du bus
+  Unite : litres pour 100 kilometres
+  Type : Entier
+  Exemple : 28, 30
+
+--- COLONNES CARACTERISTIQUES RESEAU ---
+
+distance_totale_km
+  Signification : Distance totale de l'itineraire (aller simple ou aller-retour)
+  Unite : kilometres (km)
+  Type : Decimal
+  Exemple : 12.5, 18.2
+
+nb_arrets
+  Signification : Nombre total d'arrets sur l'itineraire
+  Type : Entier
+  Exemple : 18, 22
+
+--- COLONNE CIBLE (TARGET) ---
+
+nb_bus_necessaires
+  Signification : NOMBRE OPTIMAL DE BUS A DEPLOYER (Variable a predire!)
+  Type : Entier
+  Exemple : 8, 10, 11
+  Calcul approximatif :
+    nb_bus = ceil(temps_cycle_min / frequence_souhaitee_min)
+  Note : C'EST LA VARIABLE QUE LE MODELE ML DOIT PREDIRE
+
+
+================================================================================
+ABREVIATIONS COMMUNES
+================================================================================
+
+km        = kilometre(s)
+km/h      = kilometres par heure
+m         = metre(s)
+mm        = millimetre(s)
+min       = minute(s)
+sec       = seconde(s)
+h         = heure(s)
+pct       = pourcentage (%)
+nb        = nombre
+FCFA      = Franc de la Communaute Financiere Africaine
+GPS       = Global Positioning System (Systeme de Positionnement Global)
+O-D       = Origine-Destination
+POI       = Point Of Interest (Point d'Interet)
+l/100km   = litres aux 100 kilometres
+HH:MM     = Format heure (24 heures) ex: 07:30
+AAAA-MM-JJ= Format date ex: 2024-01-15
+
+
+================================================================================
+NOTES IMPORTANTES
+================================================================================
+
+1. VALEURS MANQUANTES
+   - Si une valeur est manquante, elle peut etre representee par :
+     * Une cellule vide
+     * "NA" ou "N/A"
+     * -1 pour les valeurs numeriques
+
+2. TYPES DE DONNEES
+   - Entier : nombre sans decimale (ex: 5, 145, 1850)
+   - Decimal : nombre avec decimale (ex: 12.5, 18.5)
+   - Texte : chaine de caracteres (ex: "Abobo", "lundi")
+   - Date : format AAAA-MM-JJ (ex: 2024-01-15)
+   - Heure : format HH:MM (ex: 07:30)
+   - Binaire : 0 ou 1 uniquement
+
+3. COHERENCE DES DONNEES
+   - temps_cycle_min = temps_aller_min + temps_retour_min
+   - Plus le taux_congestion_pct est eleve, plus la vitesse_moyenne_kmh est basse
+   - Plus il y a de passagers_par_heure, plus le nb_bus_necessaires est eleve
+
+4. VARIABLE CIBLE (TARGET)
+   - Pour le modele ML principal : nb_bus_necessaires (optimisation_bus.csv)
+   - Variables secondaires possibles :
+     * taux_congestion_pct (trafic_abidjan.csv)
+     * passagers_montes_heure (demande_passager.csv)
+     * temps_attente_min (demande_passager.csv)
+
+
+================================================================================
+FIN DU DICTIONNAIRE
+================================================================================
+
+Document cree le : 2024-11-19
+Projet : Optimisation du deploiement de bus a Abidjan
+Version : 1.0
